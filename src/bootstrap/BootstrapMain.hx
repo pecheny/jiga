@@ -1,5 +1,6 @@
 package bootstrap;
 
+import fu.UikitBase;
 import a2d.Placeholder2D;
 import al.ec.WidgetSwitcher;
 import al.layouts.PortionLayout;
@@ -46,11 +47,10 @@ class BootstrapMain extends AbstractEngine {
     var stateSwitcher:StateSwitcher; // there is a entry loop, check if it is actual
     var runSwitcher:RunSwitcher;
 
-    public function new() {
+    public function new(?uikit:UikitBase) {
         super();
-        var stage = new StageImpl(1);
-        var uikit = new Uikit(stage);
-        fui = new FuiBuilder(stage, uikit);
+        var uikit = uikit ?? new Uikit(new StageImpl(1));
+        fui = new FuiBuilder(uikit.stage, uikit);
         var root = rootEntity = new Entity("root");
         setWindowPosition();
         // lime.app.Application.current.window.onRenderContextLost.add(() -> trace("lime app context lost")); -- doesnt work
@@ -58,7 +58,7 @@ class BootstrapMain extends AbstractEngine {
         regTextProcessor();
         uikit.configure(root);
         uikit.createContainer(root);
-        root.addComponentByType(fu.Uikit, uikit);
+        root.addComponentByType(UikitBase, uikit);
         createFlashDisplay();
         initFui();
         createInput();
@@ -184,5 +184,4 @@ class BootstrapMain extends AbstractEngine {
         rootEntity.addComponentByType(GameInputUpdaterBinder, updater);
         rootEntity.addComponent(new UpdateBinder(updater));
     }
-
 }
